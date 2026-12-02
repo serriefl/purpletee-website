@@ -92,7 +92,7 @@ Edit `styles.css` - main green color is `#166534`
 
 ## ClubMill
 
-Clubhouse Millionaire is a separate Purple Tee LLC game, a sports arcade. The pages call it Clubhouse Millionaire. ClubMill is only a short name, and the file names stay `clubmill*.html`. These pages are not the Local Links privacy policy or terms. Local Links stays on `privacy-policy.html` and `terms-of-service.html`. Do not edit those files to describe this game.
+ClubMill is a separate Purple Tee LLC game, a sports arcade. The pages call it ClubMill (it was called Clubhouse Millionaire before December 2026), and the file names stay `clubmill*.html`. These pages are not the Local Links privacy policy or terms. Local Links stays on `privacy-policy.html` and `terms-of-service.html`. Do not edit those files to describe this game.
 
 These ClubMill URLs are permanent. App Store, Google Play, and Steam listings link here (or will). Do not rename the files.
 

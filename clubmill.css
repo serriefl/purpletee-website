@@ -425,82 +425,11 @@ a {
     box-shadow: var(--shadow);
 }
 
-.phone-screen {
-    aspect-ratio: 9 / 16;
-    border-radius: 1rem;
-    background:
-        linear-gradient(180deg, rgba(226, 199, 154, 0.1), transparent 28%),
-        var(--ink-2);
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    gap: 0.35rem;
-    text-align: center;
-    padding: 1rem;
-}
-
-.phone-screen.has-shot {
-    position: relative;
+.phone .shot {
     display: block;
-    padding: 0;
-}
-
-.phone-screen.has-shot::before {
-    display: none;
-}
-
-.phone-screen.has-shot img {
-    position: absolute;
-    inset: 0;
     width: 100%;
-    height: 100%;
-    max-width: none;
-    object-fit: cover;
-    display: block;
+    height: auto;
     border-radius: 1rem;
-}
-
-.phone-screen::before {
-    content: "";
-    width: 38%;
-    aspect-ratio: 4 / 5;
-    margin-bottom: 0.65rem;
-    border: 1px solid rgba(226, 199, 154, 0.55);
-    border-radius: 0.35rem 0.35rem 0.2rem 0.2rem;
-    background:
-        linear-gradient(var(--brass), var(--brass)) center 18% / 62% 1px no-repeat,
-        linear-gradient(#143528, #143528) center 42% / 62% 26% no-repeat,
-        linear-gradient(#0e131b, #0e131b) center 78% / 70% 16% no-repeat;
-}
-
-.slot-kicker {
-    color: var(--brass);
-    font-size: 0.68rem;
-    font-weight: 700;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-}
-
-.slot-name {
-    font-family: var(--serif);
-    font-size: clamp(1.2rem, 2vw, 1.55rem);
-    color: var(--ivory);
-}
-
-.slot-note {
-    color: var(--muted);
-    font-size: 0.82rem;
-}
-
-.mock-caption {
-    display: block;
-    margin-top: 0.15rem;
-    color: var(--brass);
-    font-size: 0.72rem;
-    font-weight: 700;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
 }
 
 .slot-grid figcaption {

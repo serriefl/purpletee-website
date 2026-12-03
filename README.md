@@ -101,7 +101,7 @@ These ClubMill URLs are permanent. App Store, Google Play, and Steam listings li
 - `clubmill-terms.html` — terms of use: `https://purpletee.ai/clubmill-terms.html`
 - `clubmill-delete-account.html` — the in-app account-deletion instructions: `https://purpletee.ai/clubmill-delete-account.html`. A signed-in web delete page (sign in, then delete, without the game) is still needed before Google sign-in ships on Play; this static page is not it.
 
-Styles for these pages live in `clubmill.css`. The golf frame on `clubmill.html` is a mockup built from the game's symbol art (`assets/clubmill/mock-golf.png`). The football, soccer, and baseball frames, and the store-badge slots, are still placeholders. Replace them with self-hosted files. Do not hotlink store badges.
+Styles for these pages live in `clubmill.css`. The cabinet screenshots on `clubmill.html` (`assets/clubmill/{golf,football,soccer,baseball}.webp`) are real iPhone captures. The store-badge slots are still placeholders. Replace them with self-hosted files. Do not hotlink store badges.
 
 ## Google Search Console verification
 

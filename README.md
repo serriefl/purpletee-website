@@ -42,6 +42,10 @@ A clean, responsive landing page for Purple Tee LLC and the Local Links golf tee
 ├── clubmill-terms.html             # ClubMill terms of use
 ├── clubmill-delete-account.html    # ClubMill account deletion
 ├── clubmill.css                    # Styles for the ClubMill pages
+├── clubmill/
+│   └── apple-signin/
+│       ├── index.html              # Sign in with Apple return URL
+│       └── apple-signin.js         # Hands the Apple result back to ClubMill
 ├── assets/
 │   ├── logo.png                    # Local Links logo
 │   └── clubmill/mark.svg           # ClubMill mark
@@ -100,6 +104,9 @@ These ClubMill URLs are permanent. App Store, Google Play, and Steam listings li
 - `clubmill-privacy.html` — privacy policy: `https://purpletee.ai/clubmill-privacy.html`
 - `clubmill-terms.html` — terms of use: `https://purpletee.ai/clubmill-terms.html`
 - `clubmill-delete-account.html` — the in-app account-deletion instructions: `https://purpletee.ai/clubmill-delete-account.html`. A signed-in web delete page (sign in, then delete, without the game) is still needed before Google sign-in ships on Play; this static page is not it.
+- `clubmill/apple-signin/` — Sign in with Apple return URL for ClubMill on Windows: `https://purpletee.ai/clubmill/apple-signin/`. Apple sends the player here after sign-in. The page reads the result from the address fragment, drops the address fragment immediately, and forwards only `id_token` and `state` (or, on cancel or failure, `error`, `error_description` if Apple sent one, and `state`) to ClubMill at `http://127.0.0.1:51175/apple` with a top-level navigation. The Apple `code` stays on this page and is dropped. Tokens stay out of logs, cookies, and web storage. If the fragment is missing, the page asks the player to return to ClubMill and try again. If ClubMill is not listening on port 51175, the browser may show its own connection error for `127.0.0.1`; the fragment has already been cleared, and opening this return URL again shows the same fallback. Keep this folder name; Apple's Services ID return URL points here.
+
+The return page uses the same Content Security Policy as the other ClubMill pages, including `upgrade-insecure-requests`. That directive upgrades subresource requests and form submissions. A cross-origin top-level navigation, which is what `window.location.replace` does here, stays on the URL the page requested. Loopback (`127.0.0.1`) is a potentially trustworthy origin, so browsers treat `http://127.0.0.1` as already authenticated for mixed-content purposes. Nested navigations such as an iframe would be upgraded, which is why this page uses a top-level navigation. `fetch` and form POST are the wrong tools for the same reason: they are subresource or upgraded requests, and ClubMill is listening for a browser visit to `http://127.0.0.1:51175/apple`. If a browser ever rewrote that hop to `https://127.0.0.1:51175/apple`, ClubMill's HTTP listener would miss it and the fallback copy would tell the player to return to the game.
 
 Styles for these pages live in `clubmill.css`. The cabinet screenshots on `clubmill.html` (`assets/clubmill/{golf,football,soccer,baseball}.webp`) are real iPhone captures. When store badges are added, self-host them. Do not hotlink store badges.
 
